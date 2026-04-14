@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Monitor Mendoza</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-area">
+                <h1><i class="fas fa-satellite-dish"></i> MONITOR</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="ME00XXX, IP o Acceso..." autocomplete="off">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <div id="add-shortcut-container" style="display:none; margin-top: 10px;">
+                <div class="shortcut-form">
+                    <input type="text" id="new-shortcut-name" placeholder="Nombre (ej: GOOGLE)">
+                    <input type="text" id="new-shortcut-url" placeholder="URL (ej: https://...)">
+                    <button onclick="saveNewShortcut()" class="action-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="app">
+        <nav class="action-bar">
+            <button id="btn-vpn" class="action-btn vpn-btn" onclick="handleVPN()">
+                <i class="fas fa-shield-halved"></i> VPN
+            </button>
+            <button id="btn-guardia" class="action-btn" onclick="toggleGuardia()">
+                <i class="fas fa-user-shield"></i> GUARDIA
+            </button>
+            <button id="btn-shortcuts" class="action-btn" onclick="toggleShortcutForm()">
+                <i class="fas fa-plus-circle"></i> ACCESO
+            </button>
+            <button id="btn-home" class="action-btn" onclick="showHome()">
+                <i class="fas fa-home"></i> INICIO
+            </button>
+        </nav>
+
+        <!-- Contenedor dinámico principal -->
+        <div id="main-content">
+            <!-- Se llenará dinámicamente -->
+            <div id="welcome-screen" class="empty-state">
+                <i class="fas fa-search-location"></i>
+                <p>Ingresa una búsqueda o selecciona una opción arriba</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para detalles del sitio -->
+    <div id="site-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-site-name">SITIO</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="modal-devices-list"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
